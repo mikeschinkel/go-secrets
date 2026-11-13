@@ -1,0 +1,12 @@
+{
+  "name": "go-secrets",
+  "label": "Go Secrets",
+  "description": "Go Package for Managing Secrets",
+  "language": "go",
+  "status": "active",
+  "identity": "900369f57589ef23dd1eb15a44b3306c5a7ca873",
+  "dependencies": [],
+  "documents": {
+    "rules": []
+  }
+}

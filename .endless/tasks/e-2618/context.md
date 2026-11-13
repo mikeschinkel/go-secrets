@@ -1,0 +1,1 @@
+Came from planning go-gitutil's isolated Repo mode. Tests need no secrets: isolated mode allows only local file remotes. Mike noted that a robust deployment solution, once built, will need credentials (for example to reach private git remotes), and that picking which tools to support is a research task of its own.

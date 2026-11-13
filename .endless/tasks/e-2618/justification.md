@@ -1,0 +1,1 @@
+No do-task exists yet to hold it: go-secrets is a new, empty package, and which stores to support must be known before its API can be planned.

@@ -5,8 +5,8 @@
 [[item]]
 id = "P1"
 kind = "deliverable"
-statement = "The module github.com/mikeschinkel/go-secrets has one package, secrets, at its root, and requires only the standard library and golang.org/x/crypto"
-verify = "go list -m all in GOWORK=off shows no other direct requirement; no go-github import anywhere"
+statement = "The module github.com/mikeschinkel/go-secrets has one package, secrets, at its root, holds no provider code, and uses go-dt path types for every file and socket path"
+verify = "no go-github import anywhere; dt.Filepath for file:// paths, cmd:// programs, the agent socket and the op binary"
 
 [[item]]
 id = "P2"

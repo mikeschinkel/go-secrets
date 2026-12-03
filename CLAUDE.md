@@ -1,3 +1,5 @@
+@AGENTS.md
+
 <!-- endless (managed by `endless project init`) -->
 ## Endless
 

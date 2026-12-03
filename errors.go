@@ -1,0 +1,57 @@
+package secrets
+
+import (
+	"errors"
+)
+
+// Layer sentinels name the part of the broker an error comes from.
+var (
+	ErrProfile    = errors.New("profile")
+	ErrSource     = errors.New("source")
+	ErrMint       = errors.New("mint")
+	ErrRevoke     = errors.New("revoke")
+	ErrCredential = errors.New("credential")
+	ErrBroker     = errors.New("broker")
+)
+
+// Category sentinels say what went wrong.
+var (
+	ErrInvalidProfile       = errors.New("invalid profile")
+	ErrInvalidRepoPattern   = errors.New("invalid repo pattern")
+	ErrInvalidRepo          = errors.New("invalid repo")
+	ErrInvalidBaseURL       = errors.New("invalid base URL")
+	ErrInvalidPresence      = errors.New("invalid presence")
+	ErrDuplicateProfile     = errors.New("duplicate profile name")
+	ErrDuplicateMinter      = errors.New("duplicate minter provider")
+	ErrNoMinter             = errors.New("no minter for provider")
+	ErrNoProfile            = errors.New("no profile serves repo")
+	ErrProfileTie           = errors.New("profiles tie for repo")
+	ErrInvalidSource        = errors.New("invalid source URI")
+	ErrUnknownSourceScheme  = errors.New("unknown source scheme")
+	ErrSourceNotSupported   = errors.New("source scheme not yet supported")
+	ErrRefusedVariable      = errors.New("environment variable refused as a source")
+	ErrPathNotAbsolute      = errors.New("path is not absolute")
+	ErrFileTooOpen          = errors.New("file is readable by group or others")
+	ErrReadingSource        = errors.New("reading source")
+	ErrEmptySecret          = errors.New("source yielded no value")
+	ErrInvalidToken         = errors.New("source value is not a valid token")
+	ErrHelperFailed         = errors.New("helper command failed")
+	ErrHelperNotFound       = errors.New("helper command not found")
+	ErrAgentUnavailable     = errors.New("ssh-agent unavailable")
+	ErrKeyNotFound          = errors.New("key not found in ssh-agent")
+	ErrUnsupportedKey       = errors.New("unsupported or encrypted private key")
+	ErrKeyNotRSA            = errors.New("key is not RSA")
+	ErrUnsupportedAlgorithm = errors.New("unsupported signature algorithm")
+	ErrUnexpectedSignature  = errors.New("unexpected signature format")
+	ErrSigning              = errors.New("signing")
+	ErrUnverifiedSource     = errors.New("unverified source not allowed by profile")
+	ErrGateRefused          = errors.New("gate refused mint")
+	ErrInvalidMintRequest   = errors.New("invalid mint request")
+	ErrMintMismatch         = errors.New("minter returned credentials that do not match the capabilities")
+	ErrUnknownCapability    = errors.New("unknown capability")
+	ErrInvalidCredential    = errors.New("invalid credential")
+	ErrHostNotAllowed       = errors.New("request host not allowed for credential")
+	ErrCredentialExpired    = errors.New("credential expired")
+	ErrCredentialReleased   = errors.New("credential released")
+	ErrClosingAgent         = errors.New("closing ssh-agent connection")
+)

@@ -4,3 +4,17 @@
 .endless/logs/
 .endless/worktree.json
 .endless/worktree.lock
+
+# Built binaries
+/bin/
+
+# Test binaries and coverage
+*.test
+*.out
+coverage.*
+
+# Go workspace file
+go.work
+go.work.sum
+
+.DS_Store

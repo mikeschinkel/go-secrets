@@ -1,0 +1,565 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 53,
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1796273381540,
+      "stop": 1796273382099
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestAgentSourceSignsRS256WithOneMintCall",
+        "status": "passed",
+        "duration": 130,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestAgentSourceUsesSSHAuthSock",
+        "status": "passed",
+        "duration": 70,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestAgentSourceRefusals",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestGateRunsBeforeSourceIsTouched",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestUnverifiedSourceNeedsOptIn",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestMintRefusesWideningRequests",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestPartialMintIsRevoked",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestMintMismatchIsRefusedAndRevoked",
+        "status": "passed",
+        "duration": 20,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestNewBrokerValidatesProfiles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestProfileJSON",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestTransportAuthorizesOnlyItsHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestTransportDoesNotFollowRedirectToOtherHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestTransportRefusesExpired",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestNewCredentialRefusals",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestCredentialNeverRendersToken",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestRedactHeaders",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestReleaseRevokesAfterSignalCancellation",
+        "status": "passed",
+        "duration": 60,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestReleaseReportsEveryRevokeFailure",
+        "status": "passed",
+        "duration": 30,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestUnknownCapability",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestParseRepoPattern",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestRepoPatternMatches",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestRepoPatternCompare",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestRepoPatternOverlaps",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestSelectPicksMostSpecific",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestSelectFiltersByProviderAndHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestSelectRefusesTie",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestCheckProfiles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestParseSource",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestNewBrokerRefusesKeychainProfile",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestEnvSourceStaticToken",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestEnvSourceMissingVariable",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestNeverReadsGitHubTokenVariables",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestFileSource",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestCmdSourceDecodesArguments",
+        "status": "passed",
+        "duration": 150,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestCmdSourceFailureHidesStdout",
+        "status": "passed",
+        "duration": 130,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestCmdSourcePassesStdin",
+        "status": "passed",
+        "duration": 110,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestOpSource",
+        "status": "passed",
+        "duration": 130,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestOpSourceFoundOnPath",
+        "status": "passed",
+        "duration": 120,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestPEMSourceSignsRS256InProcess",
+        "status": "passed",
+        "duration": 60,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "TestPEMSourceRefusals",
+        "status": "passed",
+        "duration": 130,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "broker tests (test module)"
+        }
+      },
+      {
+        "name": "builds without cgo or go.work",
+        "status": "passed",
+        "duration": 405,
+        "labels": {
+          "check": "builds without cgo or go.work"
+        }
+      },
+      {
+        "name": "requires only x/crypto directly",
+        "status": "passed",
+        "duration": 18,
+        "labels": {
+          "check": "requires only x/crypto directly"
+        }
+      },
+      {
+        "name": "reads only SSH_AUTH_SOCK and the variable an env source names",
+        "status": "passed",
+        "duration": 10,
+        "labels": {
+          "check": "reads only SSH_AUTH_SOCK and the variable an env source names"
+        }
+      },
+      {
+        "name": "no test file outside the test module",
+        "status": "passed",
+        "duration": 10,
+        "labels": {
+          "check": "no test file outside the test module"
+        }
+      },
+      {
+        "name": "no go.mod requires or replaces go-doterr",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "no go.mod requires or replaces go-doterr"
+        }
+      },
+      {
+        "name": "every go.mod says go 1.27.0",
+        "status": "passed",
+        "duration": 17,
+        "labels": {
+          "check": "every go.mod says go 1.27.0"
+        }
+      },
+      {
+        "name": "release notes exclude Endless's commits",
+        "status": "passed",
+        "duration": 12,
+        "labels": {
+          "check": "release notes exclude Endless's commits"
+        }
+      },
+      {
+        "name": "test workflow runs Go 1.27 with GOWORK off and golangci-lint v2.15.0",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "test workflow runs Go 1.27 with GOWORK off and golangci-lint v2.15.0"
+        }
+      },
+      {
+        "name": "bin and Endless per-checkout files are gitignored",
+        "status": "passed",
+        "duration": 39,
+        "labels": {
+          "check": "bin and Endless per-checkout files are gitignored"
+        }
+      },
+      {
+        "name": "CLAUDE.md imports AGENTS.md",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "CLAUDE.md imports AGENTS.md"
+        }
+      },
+      {
+        "name": "README documents the cmd:// plus rule",
+        "status": "passed",
+        "duration": 4,
+        "labels": {
+          "check": "README documents the cmd:// plus rule"
+        }
+      }
+    ]
+  }
+}

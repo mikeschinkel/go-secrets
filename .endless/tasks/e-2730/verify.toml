@@ -1,0 +1,64 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2730 and records what was true when E-2730
+# landed. Edit it only if you ARE E-2730. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+schema = 1
+task   = "E-2730"
+
+[[check]]
+name   = "broker tests (test module)"
+runner = "gotest"
+dir    = "test"
+paths  = ["./..."]
+
+[[check]]
+name = "builds without cgo or go.work"
+sh   = "GOWORK=off CGO_ENABLED=0 go build ./... && GOWORK=off go vet ./... && cd test && GOWORK=off go vet ./..."
+
+[[check]]
+name   = "requires only x/crypto directly"
+sh     = "GOWORK=off go list -m -f '{{if not .Indirect}}{{.Path}}{{end}}' all | grep ."
+equals = "github.com/mikeschinkel/go-secrets\ngolang.org/x/crypto"
+
+[[check]]
+name   = "reads only SSH_AUTH_SOCK and the variable an env source names"
+sh     = "grep -Eho 'os\\.(Getenv|LookupEnv|Environ)\\([^)]*\\)' *.go | sort"
+equals = "os.Getenv(\"SSH_AUTH_SOCK\")\nos.LookupEnv(src.envName)"
+
+[[check]]
+name   = "no test file outside the test module"
+sh     = "find . -name '*_test.go' -not -path './test/*' -not -path './.endless/*'"
+equals = ""
+
+[[check]]
+name   = "no go.mod requires or replaces go-doterr"
+sh     = "grep -l go-doterr go.mod test/go.mod || true"
+equals = ""
+
+[[check]]
+name   = "every go.mod says go 1.27.0"
+sh     = "grep -h '^go ' go.mod test/go.mod"
+equals = "go 1.27.0\ngo 1.27.0"
+
+[[check]]
+name     = "release notes exclude Endless's commits"
+sh       = "cat .github/workflows/release.yml"
+contains = "':(exclude).endless'"
+
+[[check]]
+name     = "test workflow runs Go 1.27 with GOWORK off and golangci-lint v2.15.0"
+sh       = "grep -c -e \"GO_VERSION: '1.27'\" -e \"GOWORK: 'off'\" -e 'version: v2.15.0' .github/workflows/test.yml"
+equals   = "3"
+
+[[check]]
+name = "bin and Endless per-checkout files are gitignored"
+sh   = "for p in /bin/ .endless/worktrees/ .endless/tmp/ .endless/logs/ .endless/worktree.json .endless/worktree.lock; do grep -qxF \"$p\" .gitignore || exit 1; done"
+
+[[check]]
+name = "CLAUDE.md imports AGENTS.md"
+sh   = "test -s AGENTS.md && grep -qx '@AGENTS.md' CLAUDE.md"
+
+[[check]]
+name     = "README documents the cmd:// plus rule"
+sh       = "cat README.md"
+contains = "must be\nwritten `%2B`"

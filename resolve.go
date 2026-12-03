@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"runtime"
 
+	"github.com/mikeschinkel/go-dt"
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
 )
@@ -33,8 +34,8 @@ type material struct {
 	signer      Signer
 	agent       *agentSigner
 	token       string
-	agentSocket string
-	opPath      string
+	agentSocket dt.Filepath
+	opPath      dt.Filepath
 }
 
 // close releases the agent connection, if any.
@@ -135,10 +136,10 @@ end:
 
 // readSourceFile reads a file source, refusing one that group or others can
 // read (on systems with Unix permissions).
-func readSourceFile(path string) (value []byte, err error) {
+func readSourceFile(path dt.Filepath) (value []byte, err error) {
 	var info os.FileInfo
 
-	info, err = os.Stat(path)
+	info, err = path.Stat()
 	if err != nil {
 		err = NewErr(ErrReadingSource, "path", path, err)
 		goto end
@@ -147,7 +148,7 @@ func readSourceFile(path string) (value []byte, err error) {
 		err = NewErr(ErrFileTooOpen, "path", path, "mode", info.Mode().Perm().String())
 		goto end
 	}
-	value, err = os.ReadFile(path)
+	value, err = path.ReadFile()
 	if err != nil {
 		err = NewErr(ErrReadingSource, "path", path, err)
 		goto end
@@ -160,12 +161,12 @@ end:
 // runHelper runs a program with no shell. Its stdout is the value; its stdin
 // and stderr are the broker's, so a helper's prompt reaches the user. An
 // error never includes stdout.
-func (b *Broker) runHelper(ctx context.Context, program string, args []string) (value []byte, err error) {
+func (b *Broker) runHelper(ctx context.Context, program dt.Filepath, args []string) (value []byte, err error) {
 	var cmd *exec.Cmd
 	var stdout bytes.Buffer
 	var exitErr *exec.ExitError
 
-	cmd = exec.CommandContext(ctx, program, args...)
+	cmd = exec.CommandContext(ctx, string(program), args...)
 	cmd.Stdin = b.stdin
 	cmd.Stdout = &stdout
 	cmd.Stderr = b.stderr
@@ -185,12 +186,12 @@ end:
 }
 
 // findOp returns the op binary: BrokerArgs.OpPath, else op found on PATH.
-func (b *Broker) findOp() (opPath string, err error) {
+func (b *Broker) findOp() (opPath dt.Filepath, err error) {
 	if b.opPath != "" {
 		opPath = b.opPath
 		goto end
 	}
-	opPath, err = exec.LookPath("op")
+	opPath, err = dt.Filepath("op").LookPath()
 	if err != nil {
 		err = NewErr(ErrHelperNotFound, "program", "op", err)
 		goto end
@@ -211,13 +212,13 @@ func (b *Broker) resolveAgent(ctx context.Context, src Source, m *material) (err
 
 	m.agentSocket = src.socket
 	if m.agentSocket == "" {
-		m.agentSocket = os.Getenv("SSH_AUTH_SOCK")
+		m.agentSocket = dt.Filepath(os.Getenv("SSH_AUTH_SOCK"))
 	}
 	if m.agentSocket == "" {
 		err = NewErr(ErrAgentUnavailable, "variable", "SSH_AUTH_SOCK")
 		goto end
 	}
-	conn, err = dialer.DialContext(ctx, "unix", m.agentSocket)
+	conn, err = dialer.DialContext(ctx, "unix", string(m.agentSocket))
 	if err != nil {
 		err = NewErr(ErrAgentUnavailable, "socket", m.agentSocket, err)
 		goto end

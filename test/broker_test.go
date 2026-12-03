@@ -13,6 +13,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mikeschinkel/go-dt"
 	"github.com/mikeschinkel/go-secrets"
 )
 
@@ -57,7 +58,7 @@ func TestAgentSourceSignsRS256WithOneMintCall(t *testing.T) {
 		t.Errorf("agent signature does not verify as RS256: %v", err)
 	}
 	r := lease.Report()
-	if r.MaterialKind != secrets.MaterialSigner || r.AgentSocket != ta.socket || r.Verified || !r.HasFlag(secrets.FlagUnverified) {
+	if r.MaterialKind != secrets.MaterialSigner || r.AgentSocket != dt.Filepath(ta.socket) || r.Verified || !r.HasFlag(secrets.FlagUnverified) {
 		t.Errorf("report = %+v", r)
 	}
 	if r.HasFlag(secrets.FlagStaticToken) || r.HasFlag(secrets.FlagFullMaster) {
@@ -88,7 +89,7 @@ func TestAgentSourceUsesSSHAuthSock(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer releaseOK(t, lease)
-	if lease.Report().AgentSocket != ta.socket {
+	if lease.Report().AgentSocket != dt.Filepath(ta.socket) {
 		t.Errorf("socket = %q", lease.Report().AgentSocket)
 	}
 }

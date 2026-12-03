@@ -5,6 +5,8 @@ import (
 	"net/http"
 	"os"
 	"time"
+
+	"github.com/mikeschinkel/go-dt"
 )
 
 // DefaultRevokeTimeout bounds Lease.Release when BrokerArgs.RevokeTimeout is
@@ -22,7 +24,7 @@ type BrokerArgs struct {
 	// HTTPClient is handed to minters; nil means http.DefaultClient.
 	HTTPClient *http.Client
 	// OpPath is the op binary for op:// sources; empty means op on PATH.
-	OpPath string
+	OpPath dt.Filepath
 	// Stdin is a helper's stdin; nil means os.Stdin.
 	Stdin io.Reader
 	// Stderr is a helper's stderr; nil means os.Stderr.
@@ -38,7 +40,7 @@ type Broker struct {
 	minters       map[string]Minter
 	gate          Gate
 	httpClient    *http.Client
-	opPath        string
+	opPath        dt.Filepath
 	stdin         io.Reader
 	stderr        io.Writer
 	revokeTimeout time.Duration

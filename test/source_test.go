@@ -14,6 +14,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/mikeschinkel/go-dt"
 	"github.com/mikeschinkel/go-secrets"
 	"golang.org/x/crypto/ssh"
 )
@@ -237,13 +238,13 @@ func TestOpSource(t *testing.T) {
 	t.Setenv("E2730_ARGS_FILE", argsFile)
 	op := writeScript(t, dir, "op", `printf '%s\n' "$@" > "$E2730_ARGS_FILE"; echo op-token`)
 	uri := "op://Private/GitHub App/credential"
-	f := newBroker(t, secrets.BrokerArgs{OpPath: op, Profiles: []secrets.Profile{profile("p", uri, "o/*")}})
+	f := newBroker(t, secrets.BrokerArgs{OpPath: dt.Filepath(op), Profiles: []secrets.Profile{profile("p", uri, "o/*")}})
 	lease, err := f.broker.Mint(context.Background(), secrets.MintArgs{Provider: fakeProvider, Repo: "o/r", Capabilities: []secrets.Capability{trigger}})
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer releaseOK(t, lease)
-	if lease.Report().OpPath != op {
+	if lease.Report().OpPath != dt.Filepath(op) {
 		t.Errorf("report OpPath = %q, want %q", lease.Report().OpPath, op)
 	}
 	data, err := os.ReadFile(argsFile)
@@ -265,7 +266,7 @@ func TestOpSourceFoundOnPath(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer releaseOK(t, lease)
-	if lease.Report().OpPath != op {
+	if lease.Report().OpPath != dt.Filepath(op) {
 		t.Errorf("report OpPath = %q, want %q", lease.Report().OpPath, op)
 	}
 }

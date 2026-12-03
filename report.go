@@ -3,6 +3,8 @@ package secrets
 import (
 	"context"
 	"slices"
+
+	"github.com/mikeschinkel/go-dt"
 )
 
 // Flag marks something about a lease the caller should show on every use.
@@ -36,9 +38,9 @@ type Report struct {
 	// Verified is false until presence can be attested.
 	Verified bool
 	// AgentSocket is the ssh-agent socket used, for an ssh-agent source.
-	AgentSocket string
+	AgentSocket dt.Filepath
 	// OpPath is the op binary used, for an op source.
-	OpPath string
+	OpPath dt.Filepath
 	Flags  []Flag
 }
 

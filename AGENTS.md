@@ -39,7 +39,7 @@ them.
   `op`) are read, and `GH_TOKEN` and `GITHUB_TOKEN` never are.
 - **Provider-neutral.** No provider code lives here. A provider implements
   `Minter` in its own module (the GitHub App minter is in go-ghutil).
-- **Requires only the standard library and golang.org/x/crypto.**
+- **Paths are go-dt types.** File, socket and program paths are `dt.Filepath`.
 
 ## Modules and versions
 

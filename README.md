@@ -182,8 +182,7 @@ after it expires, and the caller mints again.
 - `RedactHeaders` returns a copy of a header with `Authorization` and
   `Proxy-Authorization` replaced, for callers that log requests.
 
-go-secrets is cgo-free and requires only the standard library and
-`golang.org/x/crypto`.
+go-secrets is cgo-free.
 
 ## License
 

@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/mikeschinkel/go-dt"
 )
 
 // SourceKind names a source URI's scheme.
@@ -37,10 +39,10 @@ type Source struct {
 	kind        SourceKind
 	uri         string
 	fingerprint string
-	socket      string
-	path        string
+	socket      dt.Filepath
+	path        dt.Filepath
 	envName     string
-	program     string
+	program     dt.Filepath
 	args        []string
 }
 
@@ -100,6 +102,7 @@ func (s *Source) parseSSHAgent(rest string) (err error) {
 	var query string
 	var values url.Values
 	var key string
+	var socket string
 
 	s.fingerprint, query, _ = strings.Cut(rest, "?")
 	if !strings.HasPrefix(s.fingerprint, "SHA256:") || len(s.fingerprint) == len("SHA256:") {
@@ -117,8 +120,9 @@ func (s *Source) parseSSHAgent(rest string) (err error) {
 			goto end
 		}
 	}
-	s.socket = values.Get("socket")
-	if s.socket != "" && !filepath.IsAbs(s.socket) {
+	socket = values.Get("socket")
+	s.socket = dt.Filepath(socket)
+	if s.socket != "" && !s.socket.IsAbs() {
 		err = NewErr(ErrInvalidSource, ErrPathNotAbsolute, "socket", s.socket)
 		goto end
 	}
@@ -139,8 +143,8 @@ func (s *Source) parseFile(uri string) (err error) {
 		err = NewErr(ErrInvalidSource, "path", u.Path)
 		goto end
 	}
-	s.path = filepath.FromSlash(u.Path)
-	if !filepath.IsAbs(s.path) {
+	s.path = dt.Filepath(filepath.FromSlash(u.Path))
+	if !s.path.IsAbs() {
 		err = NewErr(ErrInvalidSource, ErrPathNotAbsolute, "path", s.path)
 		goto end
 	}
@@ -172,16 +176,17 @@ end:
 // each argument are percent-decoded with url.PathUnescape, so "%20" is a space
 // and "%2B" a literal plus.
 func (s *Source) parseCmd(rest string) (err error) {
-	var rawProgram, rawQuery, rawArg, arg string
+	var rawProgram, rawQuery, rawArg, arg, program string
 	var hasQuery bool
 
 	rawProgram, rawQuery, hasQuery = strings.Cut(rest, "?")
-	s.program, err = url.PathUnescape(rawProgram)
+	program, err = url.PathUnescape(rawProgram)
 	if err != nil {
 		err = NewErr(ErrInvalidSource, err)
 		goto end
 	}
-	if !filepath.IsAbs(s.program) {
+	s.program = dt.Filepath(program)
+	if !s.program.IsAbs() {
 		err = NewErr(ErrInvalidSource, ErrPathNotAbsolute, "program", s.program)
 		goto end
 	}

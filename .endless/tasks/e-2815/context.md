@@ -1,0 +1,1 @@
+go-secrets has never been tagged. go-ghutil's GitHub App minter implements go-secrets' Minter interface, and Mike chose (2026-12-03) that go-ghutil require go-secrets by a tagged release rather than a pseudo-version. The release waits for the Revoke interface change, so go-ghutil builds against the final interface.

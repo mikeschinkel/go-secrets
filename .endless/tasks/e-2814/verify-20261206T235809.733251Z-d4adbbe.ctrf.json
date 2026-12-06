@@ -1,0 +1,558 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.2.0",
+  "results": {
+    "tool": {
+      "name": "endless"
+    },
+    "summary": {
+      "tests": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1796601494008,
+      "stop": 1796601497639
+    },
+    "tests": [
+      {
+        "name": "go.mod is tidy without go.work",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work"
+        }
+      },
+      {
+        "name": "go.mod is tidy without go.work (test)",
+        "status": "passed",
+        "duration": 0,
+        "labels": {
+          "check": "go.mod is tidy without go.work (test)"
+        }
+      },
+      {
+        "name": "TestAgentSourceSignsRS256WithOneMintCall",
+        "status": "passed",
+        "duration": 200,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestAgentSourceUsesSSHAuthSock",
+        "status": "passed",
+        "duration": 110,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestAgentSourceRefusals",
+        "status": "passed",
+        "duration": 90,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestGateRunsBeforeSourceIsTouched",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestUnverifiedSourceNeedsOptIn",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestMintRefusesWideningRequests",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestPartialMintIsRevoked",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestMintMismatchIsRefusedAndRevoked",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestNewBrokerValidatesProfiles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestProfileJSON",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestTransportAuthorizesOnlyItsHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestTransportDoesNotFollowRedirectToOtherHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestTransportRefusesExpired",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestNewCredentialRefusals",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestCredentialNeverRendersToken",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestRedactHeaders",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestReleaseRevokesAfterSignalCancellation",
+        "status": "passed",
+        "duration": 30,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestReleaseReportsEveryRevokeFailure",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestUnknownCapability",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestParseRepoPattern",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestRepoPatternMatches",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestRepoPatternCompare",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestRepoPatternOverlaps",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestSelectPicksMostSpecific",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestSelectFiltersByProviderAndHost",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestSelectRefusesTie",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestCheckProfiles",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestReleaseRevokesThroughBrokerClient",
+        "status": "passed",
+        "duration": 50,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestPartialMintRevokesThroughBrokerClient",
+        "status": "passed",
+        "duration": 30,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestDefaultTransportCannotReachTLSAPI",
+        "status": "passed",
+        "duration": 60,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestParseSource",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestNewBrokerRefusesKeychainProfile",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestEnvSourceStaticToken",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestEnvSourceMissingVariable",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestNeverReadsGitHubTokenVariables",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestFileSource",
+        "status": "passed",
+        "duration": 0,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestCmdSourceDecodesArguments",
+        "status": "passed",
+        "duration": 170,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestCmdSourceFailureHidesStdout",
+        "status": "passed",
+        "duration": 150,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestCmdSourcePassesStdin",
+        "status": "passed",
+        "duration": 160,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestOpSource",
+        "status": "passed",
+        "duration": 140,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestOpSourceFoundOnPath",
+        "status": "passed",
+        "duration": 140,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestPEMSourceSignsRS256InProcess",
+        "status": "passed",
+        "duration": 40,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "TestPEMSourceRefusals",
+        "status": "passed",
+        "duration": 230,
+        "suite": [
+          "github.com/mikeschinkel/go-secrets/test"
+        ],
+        "labels": {
+          "check": "test module (includes revokes through the broker's client over TLS)"
+        }
+      },
+      {
+        "name": "builds and vets without cgo or go.work",
+        "status": "passed",
+        "duration": 1523,
+        "labels": {
+          "check": "builds and vets without cgo or go.work"
+        }
+      },
+      {
+        "name": "Minter.Revoke takes a RevokeRequest",
+        "status": "passed",
+        "duration": 33,
+        "labels": {
+          "check": "Minter.Revoke takes a RevokeRequest"
+        }
+      },
+      {
+        "name": "RevokeRequest carries the credential and the HTTP client",
+        "status": "passed",
+        "duration": 10,
+        "labels": {
+          "check": "RevokeRequest carries the credential and the HTTP client"
+        }
+      },
+      {
+        "name": "BrokerArgs.HTTPClient says minters revoke through it",
+        "status": "passed",
+        "duration": 11,
+        "labels": {
+          "check": "BrokerArgs.HTTPClient says minters revoke through it"
+        }
+      },
+      {
+        "name": "README says revokes go through BrokerArgs.HTTPClient",
+        "status": "passed",
+        "duration": 9,
+        "labels": {
+          "check": "README says revokes go through BrokerArgs.HTTPClient"
+        }
+      },
+      {
+        "name": "Credential.Transport still falls back to http.DefaultTransport",
+        "status": "passed",
+        "duration": 8,
+        "labels": {
+          "check": "Credential.Transport still falls back to http.DefaultTransport"
+        }
+      }
+    ]
+  }
+}

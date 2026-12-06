@@ -1,0 +1,41 @@
+# ── DO NOT EDIT ─────────────────────────────────────────────────────
+# This suite belongs to E-2814 and records what was true when E-2814
+# landed. Edit it only if you ARE E-2814. If your change breaks a check
+# here, leave it alone — see .endless/tasks/CLAUDE.md.
+schema = 1
+task   = "E-2814"
+
+[[check]]
+name   = "test module (includes revokes through the broker's client over TLS)"
+runner = "gotest"
+dir    = "test"
+paths  = ["./..."]
+
+[[check]]
+name = "builds and vets without cgo or go.work"
+sh   = "GOWORK=off CGO_ENABLED=0 go build ./... && GOWORK=off go vet ./... && cd test && GOWORK=off go vet ./..."
+
+[[check]]
+name     = "Minter.Revoke takes a RevokeRequest"
+sh       = "grep -E '^[[:space:]]+Revoke\\(' minter.go"
+contains = "Revoke(ctx context.Context, req RevokeRequest) error"
+
+[[check]]
+name   = "RevokeRequest carries the credential and the HTTP client"
+sh     = "sed -n '/^type RevokeRequest struct/,/^}/p' minter.go | grep -E '^[[:space:]]+[A-Z]' | awk '{print $1, $2}'"
+equals = "Credential *Credential\nHTTPClient *http.Client"
+
+[[check]]
+name     = "BrokerArgs.HTTPClient says minters revoke through it"
+sh       = "grep -A1 'HTTPClient is handed to minters' broker.go"
+contains = "mint and revoke through it"
+
+[[check]]
+name     = "README says revokes go through BrokerArgs.HTTPClient"
+sh       = "cat README.md"
+contains = "goes\nthrough `BrokerArgs.HTTPClient`"
+
+[[check]]
+name   = "Credential.Transport still falls back to http.DefaultTransport"
+sh     = "grep -c 'base = http.DefaultTransport' credential.go"
+equals = "1"

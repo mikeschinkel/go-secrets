@@ -61,7 +61,7 @@ func (b *Broker) Mint(ctx context.Context, args MintArgs) (lease *Lease, err err
 	if m.kind == MaterialStaticToken {
 		report.Flags = append(report.Flags, FlagStaticToken, FlagFullMaster, FlagUnminted, FlagUnrevocable)
 	}
-	lease = newLease(report, creds, b.minters[bp.profile.Provider], b.revokeTimeout)
+	lease = newLease(report, creds, b.minters[bp.profile.Provider], b.httpClient, b.revokeTimeout)
 
 end:
 	if err != nil {
@@ -183,7 +183,8 @@ end:
 
 // mintWith calls the minter once for every capability. If minting fails, or
 // the minter returns credentials that do not match the capabilities one for
-// one, every credential it returned is revoked before the error is returned.
+// one, every credential it returned is revoked, through the broker's client,
+// before the error is returned.
 func (b *Broker) mintWith(ctx context.Context, bp *brokerProfile, signer Signer, args MintArgs) (creds []*Credential, err error) {
 	minter := b.minters[bp.profile.Provider]
 	creds, err = minter.Mint(ctx, MintRequest{
@@ -198,7 +199,7 @@ func (b *Broker) mintWith(ctx context.Context, bp *brokerProfile, signer Signer,
 		err = matchCapabilities(creds, args.Capabilities)
 	}
 	if err != nil {
-		err = combine(err, revokeAll(ctx, minter, creds, b.revokeTimeout))
+		err = combine(err, revokeAll(ctx, minter, b.httpClient, creds, b.revokeTimeout))
 		creds = nil
 	}
 	return creds, err

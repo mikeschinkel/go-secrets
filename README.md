@@ -166,7 +166,9 @@ refused mint never raises a prompt.
 ## Leases and revocation
 
 `Lease.Release` revokes every minted credential and marks every credential
-released. It runs under a context that ignores the caller's cancellation,
+released. Every revoke, including the cleanup after a failed mint, goes
+through `BrokerArgs.HTTPClient`, the same client the minter minted with, so a
+provider behind a private CA or a proxy revokes as it mints. It runs under a context that ignores the caller's cancellation,
 bounded by `BrokerArgs.RevokeTimeout`, so it still revokes after a signal. It
 returns every revoke failure. Tokens are never refreshed: a credential refuses
 after it expires, and the caller mints again.

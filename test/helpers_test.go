@@ -9,6 +9,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"log"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -44,6 +46,20 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 	return api
 }
 
+// newFakeTLSAPI serves the fake API over TLS with a certificate only its own
+// server.Client() trusts, as a provider behind a private CA would be: a request
+// through http.DefaultTransport fails verification.
+func newFakeTLSAPI(t *testing.T) *fakeAPI {
+	t.Helper()
+	api := &fakeAPI{}
+	api.server = httptest.NewUnstartedServer(http.HandlerFunc(api.handle))
+	// A refused handshake is the point of some tests; keep it out of the log.
+	api.server.Config.ErrorLog = log.New(io.Discard, "", 0)
+	api.server.StartTLS()
+	t.Cleanup(api.server.Close)
+	return api
+}
+
 func (a *fakeAPI) handle(w http.ResponseWriter, r *http.Request) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -70,7 +86,8 @@ func (a *fakeAPI) Revoked() []string {
 }
 
 // fakeMinter mints tokens named tok-<capability>-<n> and revokes them with a
-// DELETE through the credential's own transport.
+// DELETE through the broker's client, its transport wrapped by the
+// credential's own.
 type fakeMinter struct {
 	api *fakeAPI
 
@@ -132,7 +149,7 @@ func (m *fakeMinter) Mint(ctx context.Context, req secrets.MintRequest) ([]*secr
 	return creds, nil
 }
 
-func (m *fakeMinter) Revoke(ctx context.Context, cred *secrets.Credential) error {
+func (m *fakeMinter) Revoke(ctx context.Context, req secrets.RevokeRequest) error {
 	m.mu.Lock()
 	m.revokeCtxErrs = append(m.revokeCtxErrs, ctx.Err())
 	revokeErr := m.revokeErr
@@ -140,11 +157,13 @@ func (m *fakeMinter) Revoke(ctx context.Context, cred *secrets.Credential) error
 	if revokeErr != nil {
 		return revokeErr
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodDelete, cred.BaseURL()+"/installation/token", nil)
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodDelete, req.Credential.BaseURL()+"/installation/token", nil)
 	if err != nil {
 		return err
 	}
-	resp, err := (&http.Client{Transport: cred.Transport(nil)}).Do(req)
+	client := *req.HTTPClient
+	client.Transport = req.Credential.Transport(req.HTTPClient.Transport)
+	resp, err := client.Do(httpReq)
 	if err != nil {
 		return err
 	}

@@ -32,9 +32,11 @@ type Minter interface {
 	// credentials it did mint along with the error, so the broker revokes
 	// them.
 	Mint(ctx context.Context, req MintRequest) ([]*Credential, error)
-	// Revoke revokes a credential this minter minted, typically by sending a
-	// request through cred.Transport.
-	Revoke(ctx context.Context, cred *Credential) error
+	// Revoke revokes a credential this minter minted. It sends every request
+	// through req.HTTPClient, the same client Mint received; to authorize as
+	// the credential itself, it wraps that client's Transport with
+	// req.Credential.Transport and keeps the client's other fields.
+	Revoke(ctx context.Context, req RevokeRequest) error
 }
 
 // MintRequest is what the broker hands a Minter.
@@ -50,5 +52,14 @@ type MintRequest struct {
 	// Signer signs with the profile's master key.
 	Signer Signer
 	// HTTPClient is the broker's client for the provider's API.
+	HTTPClient *http.Client
+}
+
+// RevokeRequest is what the broker hands a Minter to revoke one credential.
+type RevokeRequest struct {
+	// Credential is the credential to revoke, one this minter minted.
+	Credential *Credential
+	// HTTPClient is the broker's client for the provider's API, the same one
+	// MintRequest carried. It is never nil.
 	HTTPClient *http.Client
 }

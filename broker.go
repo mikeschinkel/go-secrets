@@ -21,7 +21,8 @@ type BrokerArgs struct {
 	Minters []Minter
 	// Gate, when set, runs before any source is touched and may refuse a mint.
 	Gate Gate
-	// HTTPClient is handed to minters; nil means http.DefaultClient.
+	// HTTPClient is handed to minters, which mint and revoke through it; nil
+	// means http.DefaultClient.
 	HTTPClient *http.Client
 	// OpPath is the op binary for op:// sources; empty means op on PATH.
 	OpPath dt.Filepath

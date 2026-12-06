@@ -74,3 +74,9 @@ statement = "Does not move existing tests off the plain-HTTP fake API"
 id = "P14"
 kind = "exclusion"
 statement = "Does not tag a release or change go-ghutil"
+
+[[item]]
+id = "P15"
+kind = "deliverable"
+statement = "A test shows a revoke through a client without the TLS API's certificate fails, so the TLS fake API proves the broker's client carried the revokes"
+verify = "TestDefaultTransportCannotReachTLSAPI"
